@@ -1,0 +1,98 @@
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+        
+        /* New Coffelo Palette: High Contrast & Earth Tones */
+        :root {
+            --color-primary: #262626; /* Stark Dark Text */
+            --color-secondary: #8b5d3c; /* Muted Earthy Brown Accent */
+            --color-cream: #f7f7f7; /* Near White Background */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-cream);
+            color: var(--color-primary);
+            line-height: 1.6;
+        }
+        /* Custom class for Playfair Display on titles, emphasizing the "big big" design */
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+            /* Added for uppercase requirement */
+            text-transform: uppercase; 
+        }
+        /* Hollow Text Effect */
+        .text-hollow {
+            /* For maximum compatibility, we use the webkit prefix for text stroke */
+            -webkit-text-stroke: 1.5px var(--color-primary);
+            -webkit-text-fill-color: transparent;
+            text-fill-color: transparent; /* Fallback */
+            color: transparent; /* Fallback */
+            text-shadow: none;
+        }
+        /* Transparent/Ghosted Text Effect */
+        .text-ghosted {
+            opacity: 0.5;
+        }
+        
+        /* Utility for shadow effect on cards - kept for interactive touch */
+        .card-shadow {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .card-shadow:hover {
+             transform: translateY(-5px);
+             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .section-padding {
+            padding-top: 8rem; /* Increased padding for more white space */
+            padding-bottom: 8rem;
+        }
+
+        /* Hero Background Styling (Lighter Parallax effect) */
+        .hero-bg {
+            background-image: url('https://placehold.co/1920x1200/5e3d2c/f7f7f7?text=Modern+Cafe+Interior');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; 
+        }
+
+        /* ---------------------------------- */
+        /* SCROLL ANIMATION STYLES (REQUIRED) */
+        /* ---------------------------------- */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            /* Smoother, longer transition for a refined feel */
+            transition: opacity 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                        transform 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .scrolled {
+            box-shadow: 0 5px 10px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Horizontal Marquee Animation */
+        .marquee-wrapper {
+            background-color: var(--color-primary); /* Dark background for high contrast */
+            padding: 2rem 0;
+        }
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%; /* Start off-screen */
+            animation: marquee 30s linear infinite;
+            font-size: 3rem; 
+            line-height: 1;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-cream); /* Cream color text */
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
